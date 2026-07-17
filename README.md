@@ -1,4 +1,4 @@
-# Project: Shopping Cart 
+# Project: Shopping Cart
 
 ## Introduction
 
@@ -66,28 +66,28 @@ npm run test
 
 11. Lastly, it's time to deploy it! Depending on what hosting solution you're using, you may need some additional configuration so that your routing is handled correctly as a single page application (SPA).
 
-  - **Netlify**: You need to add a `_redirects` file to the `public/` directory of your project. Copy the following to redirect all routes to the index page and let `react-router` handle the rest. You can read more about this at the [Netlify documentation on redirects](https://docs.netlify.com/routing/redirects/).
+- **Netlify**: You need to add a `_redirects` file to the `public/` directory of your project. Copy the following to redirect all routes to the index page and let `react-router` handle the rest. You can read more about this at the [Netlify documentation on redirects](https://docs.netlify.com/routing/redirects/).
 
-    ```text
-    /* /index.html 200
-    ```
+  ```text
+  /* /index.html 200
+  ```
 
-  - **Vercel**: You need to add a `vercel.json` file at the root of your project and copy the following configuration. Similar to Netlify, this redirects all routes to the index page and lets `react-router` handle the rest. More information can be found here at the [Vercel documentation for SPAs and Vite](https://vercel.com/docs/frameworks/vite#using-vite-to-make-spas).
+- **Vercel**: You need to add a `vercel.json` file at the root of your project and copy the following configuration. Similar to Netlify, this redirects all routes to the index page and lets `react-router` handle the rest. More information can be found here at the [Vercel documentation for SPAs and Vite](https://vercel.com/docs/frameworks/vite#using-vite-to-make-spas).
 
-    ```json
-    {
-      "rewrites": [
-        {
-          "source": "/(.*)",
-          "destination": "/index.html"
-        }
-      ]
-    }
-    ```
+  ```json
+  {
+    "rewrites": [
+      {
+        "source": "/(.*)",
+        "destination": "/index.html"
+      }
+    ]
+  }
+  ```
 
-  - **Cloudflare Pages**: As of the time of writing, unlike Netlify and Vercel, no additional steps are required as the default behavior will allow `react-router` to correctly handle redirects for SPAs. You can learn more about this at the [Cloudflare documentation on serving pages](https://developers.cloudflare.com/pages/platform/serving-pages/).
+- **Cloudflare Pages**: As of the time of writing, unlike Netlify and Vercel, no additional steps are required as the default behavior will allow `react-router` to correctly handle redirects for SPAs. You can learn more about this at the [Cloudflare documentation on serving pages](https://developers.cloudflare.com/pages/platform/serving-pages/).
 
-  - **GitHub Pages**: This project uses `BrowserRouter` with the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) redirect trick to handle SPA routing correctly. A `404.html` file in `public/` intercepts unknown routes and redirects them back to `index.html`, where a small decoding script in `index.html` restores the original URL before React Router takes over.
+- **GitHub Pages**: This project uses `BrowserRouter` with the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) redirect trick to handle SPA routing correctly. A `404.html` file in `public/` intercepts unknown routes and redirects them back to `index.html`, where a small decoding script in `index.html` restores the original URL before React Router takes over.
 
 **Note**
 
