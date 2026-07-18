@@ -58,13 +58,15 @@ npm run test
 
 7. On the cart page, you should display the items and their quantities, and allow users to increase/decrease the quantity of items in their cart (including removal if appropriate). There’s no need to implement any checkout/payment system.
 
-8. Fetch your shop items from (FakeStore API)[https://fakestoreapi.com/] or something similar.
+8. Fetch your shop items from [FakeStore API](https://fakestoreapi.com/) or something similar.
 
 9. Make sure to test your app thoroughly using the React Testing Library. Be careful not to test `react-router` directly, since it is an external library and the developers working on it must have tested the library already.
 
 10. As usual, style your application so you can show it off! You have a host of options provided already.
 
 11. Lastly, it's time to deploy it! Depending on what hosting solution you're using, you may need some additional configuration so that your routing is handled correctly as a single page application (SPA).
+
+- **GitHub Pages**: This project uses `BrowserRouter` with the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) redirect trick to handle SPA routing correctly. A `404.html` file in `public/` intercepts unknown routes and redirects them back to `index.html`, where a small decoding script in `index.html` restores the original URL before React Router takes over.
 
 - **Netlify**: You need to add a `_redirects` file to the `public/` directory of your project. Copy the following to redirect all routes to the index page and let `react-router` handle the rest. You can read more about this at the [Netlify documentation on redirects](https://docs.netlify.com/routing/redirects/).
 
@@ -86,8 +88,6 @@ npm run test
   ```
 
 - **Cloudflare Pages**: As of the time of writing, unlike Netlify and Vercel, no additional steps are required as the default behavior will allow `react-router` to correctly handle redirects for SPAs. You can learn more about this at the [Cloudflare documentation on serving pages](https://developers.cloudflare.com/pages/platform/serving-pages/).
-
-- **GitHub Pages**: This project uses `BrowserRouter` with the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) redirect trick to handle SPA routing correctly. A `404.html` file in `public/` intercepts unknown routes and redirects them back to `index.html`, where a small decoding script in `index.html` restores the original URL before React Router takes over.
 
 **Note**
 
