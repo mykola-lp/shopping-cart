@@ -9,6 +9,7 @@ By now you’ve come far from your React-baby days. You have tools like routers 
 - React
 - Vite
 - JavaScript
+- Tailwind CSS
 
 ## Getting Started
 
@@ -66,8 +67,6 @@ npm run test
 
 11. Lastly, it's time to deploy it! Depending on what hosting solution you're using, you may need some additional configuration so that your routing is handled correctly as a single page application (SPA).
 
-- **GitHub Pages**: This project uses `BrowserRouter` with the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) redirect trick to handle SPA routing correctly. A `404.html` file in `public/` intercepts unknown routes and redirects them back to `index.html`, where a small decoding script in `index.html` restores the original URL before React Router takes over.
-
 - **Netlify**: You need to add a `_redirects` file to the `public/` directory of your project. Copy the following to redirect all routes to the index page and let `react-router` handle the rest. You can read more about this at the [Netlify documentation on redirects](https://docs.netlify.com/routing/redirects/).
 
   ```text
@@ -92,3 +91,7 @@ npm run test
 **Note**
 
 This project is deployed using GitHub Pages with a GitHub Actions workflow (`deploy.yml`) that automates the build and deployment process.
+
+Also, this project uses `createBrowserRouter` (React Router's Data Router API) with the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) redirect trick to handle SPA routing correctly. A `404.html` file in `public/` intercepts unknown routes and redirects them back to `index.html`, where a small decoding script in `index.html` restores the original URL before React Router takes over.
+
+Although The Odin Project recommends using CSS Modules for learning purposes in this course, this project uses Tailwind CSS for styling instead, to gain hands-on experience with a utility-first CSS framework.
