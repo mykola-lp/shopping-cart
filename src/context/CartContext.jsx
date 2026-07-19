@@ -22,7 +22,7 @@ export function CartProvider({ children }) {
         return prev.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + quantityToAdd }
-            : item
+            : item,
         );
       }
       return [...prev, { ...product, quantity: quantityToAdd }];
@@ -38,16 +38,16 @@ export function CartProvider({ children }) {
 
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id ? { ...item, quantity: nextQuantity } : item
-      )
+        item.id === id ? { ...item, quantity: nextQuantity } : item,
+      ),
     );
   }
 
   function increaseQuantity(id) {
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-      )
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
+      ),
     );
   }
 
@@ -56,15 +56,15 @@ export function CartProvider({ children }) {
       prev.map((item) =>
         item.id === id
           ? { ...item, quantity: Math.max(1, item.quantity - 1) }
-          : item
-      )
+          : item,
+      ),
     );
   }
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
 
   return (

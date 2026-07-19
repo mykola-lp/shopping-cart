@@ -41,7 +41,7 @@ function renderRoute(initialEntry = '/') {
         ],
       },
     ],
-    { initialEntries: [initialEntry] }
+    { initialEntries: [initialEntry] },
   );
 
   render(<RouterProvider router={router} />);
@@ -67,7 +67,7 @@ async function addProductToCart(productTitle, quantity = 1) {
     .closest('article');
 
   await user.click(
-    within(productCard).getByRole('button', { name: /add to cart/i })
+    within(productCard).getByRole('button', { name: /add to cart/i }),
   );
 
   await user.click(screen.getByRole('link', { name: /^cart \(/i }));
@@ -80,7 +80,7 @@ describe('shopping cart app', () => {
     renderRoute();
 
     expect(
-      screen.getByRole('heading', { name: /welcome to the shop/i })
+      screen.getByRole('heading', { name: /welcome to the shop/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /shop/i })).toBeInTheDocument();
   });
@@ -92,7 +92,7 @@ describe('shopping cart app', () => {
     await user.click(screen.getByRole('link', { name: /shop/i }));
 
     expect(
-      await screen.findByRole('heading', { name: 'Shop' })
+      await screen.findByRole('heading', { name: 'Shop' }),
     ).toBeInTheDocument();
   });
 
@@ -100,10 +100,10 @@ describe('shopping cart app', () => {
     renderRoute('/shop');
 
     expect(
-      await screen.findByRole('heading', { name: 'Canvas Backpack' })
+      await screen.findByRole('heading', { name: 'Canvas Backpack' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'Ceramic Mug' })
+      screen.getByRole('heading', { name: 'Ceramic Mug' }),
     ).toBeInTheDocument();
   });
 
@@ -118,14 +118,14 @@ describe('shopping cart app', () => {
     await user.click(
       screen.getByRole('button', {
         name: 'Increase quantity for Canvas Backpack',
-      })
+      }),
     );
     expect(quantityInput).toHaveValue(2);
 
     await user.click(
       screen.getByRole('button', {
         name: 'Decrease quantity for Canvas Backpack',
-      })
+      }),
     );
     expect(quantityInput).toHaveValue(1);
   });
@@ -141,7 +141,7 @@ describe('shopping cart app', () => {
     await user.click(
       screen.getByRole('button', {
         name: 'Decrease quantity for Canvas Backpack',
-      })
+      }),
     );
 
     expect(quantityInput).toHaveValue(1);
@@ -157,16 +157,20 @@ describe('shopping cart app', () => {
 
     await user.clear(quantityInput);
     await user.type(quantityInput, '3');
-    await user.click(screen.getAllByRole('button', { name: /add to cart/i })[0]);
+    await user.click(
+      screen.getAllByRole('button', { name: /add to cart/i })[0],
+    );
 
-    expect(screen.getByRole('link', { name: /cart \(3\)/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /cart \(3\)/i }),
+    ).toBeInTheDocument();
   });
 
   it('shows an empty cart message when no products have been added', () => {
     renderRoute('/cart');
 
     expect(
-      screen.getByRole('heading', { name: /your cart/i })
+      screen.getByRole('heading', { name: /your cart/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/your cart is empty/i)).toBeInTheDocument();
   });
@@ -175,10 +179,10 @@ describe('shopping cart app', () => {
     await addProductToCart('Canvas Backpack', 2);
 
     expect(
-      screen.getByRole('heading', { name: 'Canvas Backpack' })
+      screen.getByRole('heading', { name: 'Canvas Backpack' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('spinbutton', { name: 'Quantity for Canvas Backpack' })
+      screen.getByRole('spinbutton', { name: 'Quantity for Canvas Backpack' }),
     ).toHaveValue(2);
     expect(screen.getAllByText('$91.00')).toHaveLength(2);
   });
@@ -193,7 +197,7 @@ describe('shopping cart app', () => {
     await user.click(
       screen.getByRole('button', {
         name: 'Increase quantity for Ceramic Mug',
-      })
+      }),
     );
 
     expect(quantityInput).toHaveValue(2);

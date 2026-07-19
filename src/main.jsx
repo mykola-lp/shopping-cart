@@ -11,5 +11,5 @@ const router = createBrowserRouter(routes, { basename: '/shopping-cart' });
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>
+  </StrictMode>,
 );
