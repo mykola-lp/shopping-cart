@@ -1,4 +1,4 @@
-import Layout from './Layout';
+import App from './App';
 import ErrorPage from './ErrorPage';
 
 import Home from './pages/Home/Home';
@@ -10,7 +10,7 @@ import { getProducts } from './services/fakeStoreApi';
 const routes = [
   {
     path: '/',
-    element: <Layout />,
+    element: <App />,
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <Home /> },

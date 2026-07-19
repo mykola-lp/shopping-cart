@@ -3,7 +3,7 @@ import { Outlet } from 'react-router';
 import Navbar from './components/Navbar/Navbar';
 import { CartProvider } from './context/CartContext';
 
-function Layout() {
+function App() {
   return (
     <CartProvider>
       <div className="min-h-screen bg-stone-100 text-stone-950">
@@ -16,4 +16,4 @@ function Layout() {
   );
 }
 
-export default Layout;
+export default App;

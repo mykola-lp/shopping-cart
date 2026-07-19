@@ -7,6 +7,11 @@ function ProductCard({ product }) {
   const { addToCart } = useCart();
 
   function updateQuantity(nextQuantity) {
+    if (nextQuantity === '') {
+      setQuantity('');
+      return;
+    }
+
     const parsedQuantity = Number(nextQuantity);
 
     if (!Number.isFinite(parsedQuantity)) {
@@ -20,6 +25,7 @@ function ProductCard({ product }) {
   function handleSubmit(event) {
     event.preventDefault();
     addToCart(product, quantity);
+    setQuantity(1);
   }
 
   return (
@@ -44,7 +50,7 @@ function ProductCard({ product }) {
         <button
           className="h-10 w-10 rounded-l-md text-lg font-semibold text-stone-700 transition hover:bg-stone-100"
           type="button"
-          onClick={() => updateQuantity(quantity - 1)}
+          onClick={() => updateQuantity(Number(quantity || 1) - 1)}
           aria-label={`Decrease quantity for ${product.title}`}
         >
           -
@@ -60,7 +66,7 @@ function ProductCard({ product }) {
         <button
           className="h-10 w-10 rounded-r-md text-lg font-semibold text-stone-700 transition hover:bg-stone-100"
           type="button"
-          onClick={() => updateQuantity(quantity + 1)}
+          onClick={() => updateQuantity(Number(quantity || 1) + 1)}
           aria-label={`Increase quantity for ${product.title}`}
         >
           +
